@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5fb" />
+    <meta name="description" content="Organiza tus tareas y guarda tus pendientes en este dispositivo." />
+    <title>Mis tareas</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <p class="eyebrow">TU ESPACIO, A TU RITMO</p>
+        <h1>Mis tareas<span aria-hidden="true">.</span></h1>
+        <p class="subtitle">Un paso a la vez. Todo lo importante, en un solo lugar.</p>
+      </header>
+
+      <section class="task-card" aria-labelledby="list-heading">
+        <form class="task-form" id="task-form">
+          <label class="visually-hidden" for="task-input">Nueva tarea</label>
+          <input id="task-input" name="task" type="text" maxlength="160" placeholder="¿Qué necesitas hacer?" autocomplete="off" required />
+          <button class="add-button" type="submit"><span aria-hidden="true">+</span> Agregar</button>
+        </form>
+
+        <div class="list-heading-row">
+          <h2 id="list-heading">Pendientes</h2>
+          <span class="task-count" id="task-count" aria-live="polite">0 tareas</span>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar tareas">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Todas</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Por hacer</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completadas</button>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-label="Lista de tareas"></ul>
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">✦</span>
+          <p class="empty-title">Todo despejado</p>
+          <p class="empty-copy">Agrega una tarea y empieza a avanzar.</p>
+        </div>
+        <footer class="list-footer">
+          <span id="remaining-count">0 pendientes</span>
+          <button class="clear-button" id="clear-completed" type="button" disabled>Limpiar completadas</button>
+        </footer>
+      </section>
+      <p class="storage-note"><span aria-hidden="true">↻</span> Tus tareas se guardan automáticamente en este dispositivo.</p>
+    </main>
+  </body>
+</html>
